@@ -2,7 +2,7 @@
 [pack]
 name = "apsystems"
 title = "APsystems"
-version = "0.1.0"
+version = "0.1.1"
 description = "Solar production of APsystems microinverters from the EMA cloud: power, energy, devices (unofficial)"
 license = "MIT"
 authors = ["X99"]

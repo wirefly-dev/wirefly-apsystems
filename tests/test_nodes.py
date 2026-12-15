@@ -268,6 +268,7 @@ async def test_summary_of_an_ecu_finds_the_first_one(wire, fake) -> None:
     h = await wire(ApsystemsSummary, {"level": "ECU"})
     await h.input({})
     assert payload(h)["payload"] == {"today": 0.0, "month": 10.0, "year": 20.0, "lifetime": 30.0}
+    assert payload(h)["data"] == {"today": None, "month": "10", "year": "20", "lifetime": "30"}  # as it came
     assert fake.paths() == [f"{BASE}/details/SID1", f"{BASE}/inverters/SID1", f"{BASE}/SID1/devices/ecu/summary/ECU1"]
     await h.input({})
     assert len(fake.requests) == 4  # the devices are kept

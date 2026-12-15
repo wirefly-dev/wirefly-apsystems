@@ -203,7 +203,8 @@ class ApsystemsSummary(ApsystemsNode):
     ### Outputs
     - **Summary** — `payload` `{"today": 8.41, "month": 212.3, "year": 1834.02, "lifetime": 6120.75}` (kWh;
       a period without production is `0`). For an inverter, also `channels`: the same per input
-      (`{"1": {...}, "2": {...}}`).
+      (`{"1": {...}, "2": {...}}`). `data`: the API's answer as it came (text, `null` for a period it
+      left out: when the ECU stopped reporting, say), to tell "nothing produced" from "not known".
 
     ### Configuration
     - **Of** — `system` (default), one `ECU`, or one `inverter`.
@@ -231,11 +232,15 @@ class ApsystemsSummary(ApsystemsNode):
         if c.level == "inverter":
             if not c.device.strip():
                 raise ApsystemsError("give the inverter's uid (Device)")
-            msg["payload"] = inverter_summary_of(await acc.call("summary", "inverter", c.device.strip()))
+            data = await acc.call("summary", "inverter", c.device.strip())
+            msg["payload"] = inverter_summary_of(data)
         elif c.level == "ECU":
-            msg["payload"] = summary_of(await acc.call("summary", "ecu", await self.ecu(c.device)))
+            data = await acc.call("summary", "ecu", await self.ecu(c.device))
+            msg["payload"] = summary_of(data)
         else:
-            msg["payload"] = summary_of(await acc.call("summary"))
+            data = await acc.call("summary")
+            msg["payload"] = summary_of(data)
+        msg["data"] = data
         self.done(f"{msg['payload']['today']:g} kWh today")
         return msg
 
