@@ -1,0 +1,152 @@
+id: fake-api
+label: Fake API
+nodes:
+- id: fake-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Fake API
+    text: Answers as the APsystems OpenAPI would.
+  wires: []
+- id: fake-answer
+  type: function
+  x: 460
+  y: 0
+  config:
+    name: answer
+    code:
+      $file: fake-api/fake-api-answer.py
+  wires:
+  - - fake-response
+- id: fake-response
+  type: http-response
+  x: 690
+  y: 0
+  config:
+    name: send
+  wires: []
+- id: fake-in-0
+  type: http-in
+  x: 0
+  y: 0
+  config:
+    name: summary
+    method: GET
+    url: /fake-aps/user/api/v2/systems/summary/SID1
+  wires:
+  - - fake-answer
+- id: fake-in-1
+  type: http-in
+  x: 0
+  y: 70
+  config:
+    name: summary
+    method: GET
+    url: /fake-aps/user/api/v2/systems/summary/BADSIG
+  wires:
+  - - fake-answer
+- id: fake-in-2
+  type: http-in
+  x: 0
+  y: 140
+  config:
+    name: summary
+    method: GET
+    url: /fake-aps/user/api/v2/systems/SID1/devices/ecu/summary/ECU1
+  wires:
+  - - fake-answer
+- id: fake-in-3
+  type: http-in
+  x: 0
+  y: 210
+  config:
+    name: summary
+    method: GET
+    url: /fake-aps/user/api/v2/systems/SID1/devices/inverter/summary/INV1
+  wires:
+  - - fake-answer
+- id: fake-in-4
+  type: http-in
+  x: 0
+  y: 280
+  config:
+    name: details
+    method: GET
+    url: /fake-aps/user/api/v2/systems/details/SID1
+  wires:
+  - - fake-answer
+- id: fake-in-5
+  type: http-in
+  x: 0
+  y: 350
+  config:
+    name: inverters
+    method: GET
+    url: /fake-aps/user/api/v2/systems/inverters/SID1
+  wires:
+  - - fake-answer
+- id: fake-in-6
+  type: http-in
+  x: 0
+  y: 420
+  config:
+    name: energy
+    method: GET
+    url: /fake-aps/user/api/v2/systems/energy/SID1
+  wires:
+  - - fake-answer
+- id: fake-in-7
+  type: http-in
+  x: 0
+  y: 490
+  config:
+    name: energy
+    method: GET
+    url: /fake-aps/user/api/v2/systems/SID1/devices/ecu/energy/ECU1
+  wires:
+  - - fake-answer
+- id: fake-in-8
+  type: http-in
+  x: 0
+  y: 560
+  config:
+    name: energy
+    method: GET
+    url: /fake-aps/user/api/v2/systems/SID1/devices/inverter/batch/energy/ECU1
+  wires:
+  - - fake-answer
+- id: account
+  type: apsystems-account
+  x: 920
+  y: 0
+  config:
+    name: test account
+    app_id: test-app
+    app_secret: test-secret
+    sid: SID1
+    url: http://127.0.0.1:${WIREFLY_PORT:-1890}/fake-aps
+  wires: []
+- id: account-refused
+  type: apsystems-account
+  x: 920
+  y: 90
+  config:
+    name: refused account
+    app_id: test-app
+    app_secret: test-secret
+    sid: BADSIG
+    url: http://127.0.0.1:${WIREFLY_PORT:-1890}/fake-aps
+  wires: []
+- id: account-limited
+  type: apsystems-account
+  x: 920
+  y: 180
+  config:
+    name: 1 call a month
+    app_id: test-app
+    app_secret: test-secret
+    sid: SID1
+    url: http://127.0.0.1:${WIREFLY_PORT:-1890}/fake-aps
+    limit: 1
+  wires: []

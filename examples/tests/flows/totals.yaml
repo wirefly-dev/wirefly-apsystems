@@ -1,0 +1,152 @@
+id: totals
+label: Totals
+nodes:
+- id: totals-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Totals
+    text: 'The energy of today, the month, the year and the lifetime: system, ECU, inverter.'
+  wires: []
+- id: totals-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: apsystems-tests-results
+  wires: []
+- id: totals-system-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: System'
+    code:
+      $file: totals/totals-system-check.py
+  wires:
+  - - totals-system-light
+    - totals-report
+- id: totals-system-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: System
+    group: Tests
+    label: Totals · System
+    property: ok
+  wires: []
+- id: totals-account
+  type: server-ref
+  x: 0
+  y: -200
+  config:
+    server: account
+  wires: []
+- id: totals-system-node
+  type: apsystems-summary
+  x: 460
+  y: 0
+  config:
+    name: System
+  wires:
+  - - totals-system-check
+  uses:
+    account: totals-account
+- id: totals-system-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: System
+    once: true
+    payload: '"go"'
+  wires:
+  - - totals-system-node
+- id: totals-nothing-produced-counts-0-check
+  type: function
+  x: 920
+  y: 140
+  config:
+    name: 'check: Nothing produced counts 0'
+    code:
+      $file: totals/totals-nothing-produced-counts-0-check.py
+  wires:
+  - - totals-nothing-produced-counts-0-light
+    - totals-report
+- id: totals-nothing-produced-counts-0-light
+  type: ui-light
+  x: 1150
+  y: 140
+  config:
+    name: Nothing produced counts 0
+    group: Tests
+    label: Totals · Nothing produced counts 0
+    property: ok
+  wires: []
+- id: totals-nothing-produced-counts-0-node
+  type: apsystems-summary
+  x: 460
+  y: 140
+  config:
+    name: Nothing produced counts 0
+    level: ECU
+  wires:
+  - - totals-nothing-produced-counts-0-check
+  uses:
+    account: totals-account
+- id: totals-nothing-produced-counts-0-in
+  type: inject
+  x: 0
+  y: 140
+  config:
+    name: Nothing produced counts 0
+    once: true
+    payload: '"go"'
+  wires:
+  - - totals-nothing-produced-counts-0-node
+- id: totals-inverter-and-its-inputs-check
+  type: function
+  x: 920
+  y: 280
+  config:
+    name: 'check: Inverter and its inputs'
+    code:
+      $file: totals/totals-inverter-and-its-inputs-check.py
+  wires:
+  - - totals-inverter-and-its-inputs-light
+    - totals-report
+- id: totals-inverter-and-its-inputs-light
+  type: ui-light
+  x: 1150
+  y: 280
+  config:
+    name: Inverter and its inputs
+    group: Tests
+    label: Totals · Inverter and its inputs
+    property: ok
+  wires: []
+- id: totals-inverter-and-its-inputs-node
+  type: apsystems-summary
+  x: 460
+  y: 280
+  config:
+    name: Inverter and its inputs
+    level: inverter
+    device: INV1
+  wires:
+  - - totals-inverter-and-its-inputs-check
+  uses:
+    account: totals-account
+- id: totals-inverter-and-its-inputs-in
+  type: inject
+  x: 0
+  y: 280
+  config:
+    name: Inverter and its inputs
+    once: true
+    payload: '"go"'
+  wires:
+  - - totals-inverter-and-its-inputs-node

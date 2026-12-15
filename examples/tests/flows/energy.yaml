@@ -1,0 +1,204 @@
+id: energy
+label: Energy
+nodes:
+- id: energy-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Energy
+    text: The energy of each hour, day, month or year, ready for a Chart by category.
+  wires: []
+- id: energy-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: apsystems-tests-results
+  wires: []
+- id: energy-each-hour-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: Each hour'
+    code:
+      $file: energy/energy-each-hour-check.py
+  wires:
+  - - energy-each-hour-light
+    - energy-report
+- id: energy-each-hour-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: Each hour
+    group: Tests
+    label: Energy · Each hour
+    property: ok
+  wires: []
+- id: energy-account
+  type: server-ref
+  x: 0
+  y: -200
+  config:
+    server: account
+  wires: []
+- id: energy-each-hour-node
+  type: apsystems-energy
+  x: 460
+  y: 0
+  config:
+    name: Each hour
+    each: hour
+  wires:
+  - - energy-each-hour-check
+  uses:
+    account: energy-account
+- id: energy-each-hour-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: Each hour
+    once: true
+    payload: '"go"'
+  wires:
+  - - energy-each-hour-node
+- id: energy-each-day-of-february-check
+  type: function
+  x: 920
+  y: 140
+  config:
+    name: 'check: Each day of February'
+    code:
+      $file: energy/energy-each-day-of-february-check.py
+  wires:
+  - - energy-each-day-of-february-light
+    - energy-report
+- id: energy-each-day-of-february-light
+  type: ui-light
+  x: 1150
+  y: 140
+  config:
+    name: Each day of February
+    group: Tests
+    label: Energy · Each day of February
+    property: ok
+  wires: []
+- id: energy-each-day-of-february-node
+  type: apsystems-energy
+  x: 460
+  y: 140
+  config:
+    name: Each day of February
+    each: day
+  wires:
+  - - energy-each-day-of-february-check
+  uses:
+    account: energy-account
+- id: energy-each-day-of-february-dates
+  type: function
+  x: 230
+  y: 140
+  config:
+    name: dates
+    code:
+      $file: energy/energy-each-day-of-february-dates.py
+  wires:
+  - - energy-each-day-of-february-node
+- id: energy-each-day-of-february-in
+  type: inject
+  x: 0
+  y: 140
+  config:
+    name: Each day of February
+    once: true
+    payload: '"go"'
+  wires:
+  - - energy-each-day-of-february-dates
+- id: energy-each-month-check
+  type: function
+  x: 920
+  y: 280
+  config:
+    name: 'check: Each month'
+    code:
+      $file: energy/energy-each-month-check.py
+  wires:
+  - - energy-each-month-light
+    - energy-report
+- id: energy-each-month-light
+  type: ui-light
+  x: 1150
+  y: 280
+  config:
+    name: Each month
+    group: Tests
+    label: Energy · Each month
+    property: ok
+  wires: []
+- id: energy-each-month-node
+  type: apsystems-energy
+  x: 460
+  y: 280
+  config:
+    name: Each month
+    each: month
+  wires:
+  - - energy-each-month-check
+  uses:
+    account: energy-account
+- id: energy-each-month-in
+  type: inject
+  x: 0
+  y: 280
+  config:
+    name: Each month
+    once: true
+    payload: '"go"'
+  wires:
+  - - energy-each-month-node
+- id: energy-each-year-check
+  type: function
+  x: 920
+  y: 420
+  config:
+    name: 'check: Each year'
+    code:
+      $file: energy/energy-each-year-check.py
+  wires:
+  - - energy-each-year-light
+    - energy-report
+- id: energy-each-year-light
+  type: ui-light
+  x: 1150
+  y: 420
+  config:
+    name: Each year
+    group: Tests
+    label: Energy · Each year
+    property: ok
+  wires: []
+- id: energy-each-year-node
+  type: apsystems-energy
+  x: 460
+  y: 420
+  config:
+    name: Each year
+    each: year
+  wires:
+  - - energy-each-year-check
+  uses:
+    account: energy-account
+- id: energy-each-year-in
+  type: inject
+  x: 0
+  y: 420
+  config:
+    name: Each year
+    once: true
+    payload: '"go"'
+  wires:
+  - - energy-each-year-node

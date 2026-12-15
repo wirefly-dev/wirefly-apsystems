@@ -1,0 +1,89 @@
+pages:
+- Tests
+layouts:
+  Tests:
+  - id: summary-light
+    x: 0
+    y: 0
+    w: 3
+    h: 1
+  - id: summary-text
+    x: 3
+    y: 0
+    w: 9
+    h: 1
+  - id: totals-system-light
+    x: 0
+    y: 1
+    w: 3
+    h: 1
+  - id: totals-nothing-produced-counts-0-light
+    x: 3
+    y: 1
+    w: 3
+    h: 1
+  - id: totals-inverter-and-its-inputs-light
+    x: 6
+    y: 1
+    w: 3
+    h: 1
+  - id: power-last-power-and-the-day-s-curve-light
+    x: 9
+    y: 1
+    w: 3
+    h: 1
+  - id: power-no-power-yet-light
+    x: 0
+    y: 2
+    w: 3
+    h: 1
+  - id: power-each-inverter-input-light
+    x: 3
+    y: 2
+    w: 3
+    h: 1
+  - id: energy-each-hour-light
+    x: 6
+    y: 2
+    w: 3
+    h: 1
+  - id: energy-each-day-of-february-light
+    x: 9
+    y: 2
+    w: 3
+    h: 1
+  - id: energy-each-month-light
+    x: 0
+    y: 3
+    w: 3
+    h: 1
+  - id: energy-each-year-light
+    x: 3
+    y: 3
+    w: 3
+    h: 1
+  - id: devices-capacity-ecus-and-inverters-light
+    x: 6
+    y: 3
+    w: 3
+    h: 1
+  - id: errors-refused-signature-light
+    x: 9
+    y: 3
+    w: 3
+    h: 1
+  - id: errors-no-data-light
+    x: 0
+    y: 4
+    w: 3
+    h: 1
+  - id: errors-not-a-date-light
+    x: 3
+    y: 4
+    w: 3
+    h: 1
+  - id: errors-calls-per-month-used-up-light
+    x: 6
+    y: 4
+    w: 3
+    h: 1

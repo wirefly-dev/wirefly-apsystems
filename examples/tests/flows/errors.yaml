@@ -1,0 +1,274 @@
+id: errors
+label: Errors
+nodes:
+- id: errors-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Errors
+    text: What APsystems refuses is an error a Catch node gets, with the code and its meaning.
+  wires: []
+- id: errors-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: apsystems-tests-results
+  wires: []
+- id: errors-refused-signature-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: Refused signature'
+    code:
+      $file: errors/errors-refused-signature-check.py
+  wires:
+  - - errors-refused-signature-light
+    - errors-report
+- id: errors-refused-signature-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: Refused signature
+    group: Tests
+    label: Errors · Refused signature
+    property: ok
+  wires: []
+- id: errors-account-refused
+  type: server-ref
+  x: 0
+  y: -200
+  config:
+    server: account-refused
+  wires: []
+- id: errors-refused-signature-node
+  type: apsystems-summary
+  x: 460
+  y: 0
+  config:
+    name: Refused signature
+  wires:
+  - []
+  uses:
+    account: errors-account-refused
+- id: errors-refused-signature-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: Refused signature
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-refused-signature-node
+- id: errors-refused-signature-error
+  type: catch
+  x: 690
+  y: 60
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-refused-signature-node
+  wires:
+  - - errors-refused-signature-check
+- id: errors-no-data-check
+  type: function
+  x: 920
+  y: 140
+  config:
+    name: 'check: No data'
+    code:
+      $file: errors/errors-no-data-check.py
+  wires:
+  - - errors-no-data-light
+    - errors-report
+- id: errors-no-data-light
+  type: ui-light
+  x: 1150
+  y: 140
+  config:
+    name: No data
+    group: Tests
+    label: Errors · No data
+    property: ok
+  wires: []
+- id: errors-account
+  type: server-ref
+  x: 0
+  y: -270
+  config:
+    server: account
+  wires: []
+- id: errors-no-data-node
+  type: apsystems-energy
+  x: 460
+  y: 140
+  config:
+    name: No data
+  wires:
+  - []
+  uses:
+    account: errors-account
+- id: errors-no-data-dates
+  type: function
+  x: 230
+  y: 140
+  config:
+    name: dates
+    code:
+      $file: errors/errors-no-data-dates.py
+  wires:
+  - - errors-no-data-node
+- id: errors-no-data-in
+  type: inject
+  x: 0
+  y: 140
+  config:
+    name: No data
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-no-data-dates
+- id: errors-no-data-error
+  type: catch
+  x: 690
+  y: 200
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-no-data-node
+  wires:
+  - - errors-no-data-check
+- id: errors-not-a-date-check
+  type: function
+  x: 920
+  y: 280
+  config:
+    name: 'check: Not a date'
+    code:
+      $file: errors/errors-not-a-date-check.py
+  wires:
+  - - errors-not-a-date-light
+    - errors-report
+- id: errors-not-a-date-light
+  type: ui-light
+  x: 1150
+  y: 280
+  config:
+    name: Not a date
+    group: Tests
+    label: Errors · Not a date
+    property: ok
+  wires: []
+- id: errors-not-a-date-node
+  type: apsystems-power
+  x: 460
+  y: 280
+  config:
+    name: Not a date
+  wires:
+  - []
+  uses:
+    account: errors-account
+- id: errors-not-a-date-dates
+  type: function
+  x: 230
+  y: 280
+  config:
+    name: dates
+    code:
+      $file: errors/errors-not-a-date-dates.py
+  wires:
+  - - errors-not-a-date-node
+- id: errors-not-a-date-in
+  type: inject
+  x: 0
+  y: 280
+  config:
+    name: Not a date
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-not-a-date-dates
+- id: errors-not-a-date-error
+  type: catch
+  x: 690
+  y: 340
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-not-a-date-node
+  wires:
+  - - errors-not-a-date-check
+- id: errors-calls-per-month-used-up-check
+  type: function
+  x: 920
+  y: 420
+  config:
+    name: 'check: Calls per month used up'
+    code:
+      $file: errors/errors-calls-per-month-used-up-check.py
+  wires:
+  - - errors-calls-per-month-used-up-light
+    - errors-report
+- id: errors-calls-per-month-used-up-light
+  type: ui-light
+  x: 1150
+  y: 420
+  config:
+    name: Calls per month used up
+    group: Tests
+    label: Errors · Calls per month used up
+    property: ok
+  wires: []
+- id: errors-account-limited
+  type: server-ref
+  x: 0
+  y: -340
+  config:
+    server: account-limited
+  wires: []
+- id: errors-calls-per-month-used-up-node
+  type: apsystems-summary
+  x: 460
+  y: 420
+  config:
+    name: Calls per month used up
+  wires:
+  - []
+  uses:
+    account: errors-account-limited
+- id: errors-calls-per-month-used-up-dates
+  type: function
+  x: 230
+  y: 420
+  config:
+    name: dates
+    code:
+      $file: errors/errors-calls-per-month-used-up-dates.py
+  wires:
+  - - errors-calls-per-month-used-up-node
+- id: errors-calls-per-month-used-up-in
+  type: inject
+  x: 0
+  y: 420
+  config:
+    name: Calls per month used up
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-calls-per-month-used-up-dates
+- id: errors-calls-per-month-used-up-error
+  type: catch
+  x: 690
+  y: 480
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-calls-per-month-used-up-node
+  wires:
+  - - errors-calls-per-month-used-up-check

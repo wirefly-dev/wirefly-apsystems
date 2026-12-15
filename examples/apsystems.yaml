@@ -1,0 +1,107 @@
+id: apsystems
+label: APsystems
+nodes:
+# ---- The account: App ID, App secret (kept in secrets.yaml) and System ID from APsystems, then deploy
+- id: aps-account
+  type: apsystems-account
+  x: 0
+  y: -200
+  config:
+    name: my installation
+    limit: 1000
+  wires: []
+
+# ---- 1. The power now, every 5 minutes in daytime (the ECU reports every 5 minutes at best)
+- id: aps-power-tick
+  type: inject
+  x: 0
+  y: -60
+  config:
+    name: every 5 min, 7:00-21:55
+    repeat: cron
+    cron: '*/5 7-21 * * *'
+  wires: [[aps-power]]
+- id: aps-power
+  type: apsystems-power
+  x: 260
+  y: -60
+  config:
+    name: power now
+  wires: [[aps-log]]
+  uses:
+    account: aps-account
+
+# ---- 2. Today, this month, this year: every hour
+- id: aps-summary-tick
+  type: inject
+  x: 0
+  y: 60
+  config:
+    name: every hour
+    repeat: cron
+    cron: '0 * * * *'
+  wires: [[aps-summary]]
+- id: aps-summary
+  type: apsystems-summary
+  x: 260
+  y: 60
+  config:
+    name: totals
+  wires: [[aps-log]]
+  uses:
+    account: aps-account
+
+# ---- 3. Each day of this month (msg.date picks another month), for a chart
+- id: aps-month-in
+  type: inject
+  x: 0
+  y: 180
+  config:
+    name: this month
+  wires: [[aps-month]]
+- id: aps-month
+  type: apsystems-energy
+  x: 260
+  y: 180
+  config:
+    name: each day
+    each: day
+  wires: [[aps-log]]
+  uses:
+    account: aps-account
+
+# ---- 4. The ECUs and inverters, with their ids (for the Device and ECU fields)
+- id: aps-devices-in
+  type: inject
+  x: 0
+  y: 300
+  config:
+    name: list them
+  wires: [[aps-devices]]
+- id: aps-devices
+  type: apsystems-devices
+  x: 260
+  y: 300
+  config:
+    name: devices
+  wires: [[aps-log]]
+  uses:
+    account: aps-account
+
+# ---- What fails (wrong keys, no data yet, calls used up) comes here, in APsystems' words
+- id: aps-errors
+  type: catch
+  x: 260
+  y: 420
+  config:
+    scope: selected nodes
+    nodes: [aps-power, aps-summary, aps-month, aps-devices]
+  wires: [[aps-log]]
+- id: aps-log
+  type: debug
+  x: 560
+  y: 120
+  config:
+    name: APsystems
+    output: msg
+  wires: []

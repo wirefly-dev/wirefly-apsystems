@@ -1,0 +1,22 @@
+# What Wirefly reads to install this pack: see "Make a pack" in Wirefly's documentation.
+[pack]
+name = "apsystems"
+title = "APsystems"
+version = "0.1.0"
+description = "Solar production of APsystems microinverters from the EMA cloud: power, energy, devices (unofficial)"
+license = "MIT"
+authors = ["X99"]
+homepage = "https://github.com/wirefly-dev/wirefly-apsystems"
+wirefly = ">=0.17"
+
+[python]
+package = "wirefly_apsystems"
+
+[nodes]
+files = ["apsystems_nodes.py"]
+
+[examples]
+flows = ["examples/apsystems.yaml"]
+
+[tests]
+flows = "examples/tests"
