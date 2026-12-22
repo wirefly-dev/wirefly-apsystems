@@ -123,7 +123,10 @@ TABS = {
     "power": ("Power", "The last power reported and the day's curve; each input of each inverter."),
     "energy": ("Energy", "The energy of each hour, day, month or year, ready for a Chart by category."),
     "devices": ("Devices", "The installation: its capacity, ECUs and inverters."),
-    "errors": ("Errors", "What APsystems refuses is an error a Catch node gets, with the code and its meaning."),
+    "apsystems-errors": (
+        "Errors",
+        "What APsystems refuses is an error a Catch node gets, with the code and its meaning.",
+    ),
 }
 
 ERR = "shown = [m.get('error', {}).get('message', 'no error') for m in msgs]\n"
@@ -212,7 +215,7 @@ CHECKS = [
         "== (3.0, 'ECU1', ['INV1', 'INV2']), p",
     ),
     Check(
-        "errors",
+        "apsystems-errors",
         "Refused signature",
         "apsystems-summary",
         ERR + "return len(msgs) == 1 and 'APsystems error 2003 SIGNATURE_ERROR' in shown[0], shown",
@@ -220,7 +223,7 @@ CHECKS = [
         errors=True,
     ),
     Check(
-        "errors",
+        "apsystems-errors",
         "No data",
         "apsystems-energy",
         ERR + "return len(msgs) == 1 and 'APsystems error 1001 NO_DATA' in shown[0], shown",
@@ -228,7 +231,7 @@ CHECKS = [
         errors=True,
     ),
     Check(
-        "errors",
+        "apsystems-errors",
         "Not a date",
         "apsystems-power",
         ERR + "return len(msgs) == 1 and \"msg.date 'soon' is not a date\" in shown[0], shown",
@@ -236,7 +239,7 @@ CHECKS = [
         errors=True,
     ),
     Check(
-        "errors",
+        "apsystems-errors",
         "Calls per month used up",
         "apsystems-summary",
         # the count lasts the month: on a later run the first message is refused too
@@ -362,10 +365,10 @@ def build() -> None:
     flows_dir = ROOT / "flows"
     flows_dir.mkdir(parents=True)
     layouts = [
-        {"id": "summary-light", "x": 0, "y": 0, "w": 3, "h": 1},
-        {"id": "summary-text", "x": 3, "y": 0, "w": 9, "h": 1},
+        {"id": "apsystems-summary-light", "x": 0, "y": 0, "w": 3, "h": 1},
+        {"id": "apsystems-summary-text", "x": 3, "y": 0, "w": 9, "h": 1},
     ]
-    order = ["summary", "fake-api"]
+    order = ["apsystems-summary", "fake-api"]
     fake_tab(flows_dir)
 
     for tab, (title, about) in TABS.items():
@@ -440,38 +443,51 @@ def build() -> None:
         order.append(tab)
 
     total = len(CHECKS)
-    (flows_dir / "summary").mkdir()
-    (flows_dir / "summary" / "summary-count.py").write_text(SUMMARY_CODE.format(total=total))
+    (flows_dir / "apsystems-summary").mkdir()
+    (flows_dir / "apsystems-summary" / "apsystems-summary-count.py").write_text(SUMMARY_CODE.format(total=total))
     dump(
-        flows_dir / "summary.yaml",
+        flows_dir / "apsystems-summary.yaml",
         {
-            "id": "summary",
+            "id": "apsystems-summary",
             "label": "Summary",
             "nodes": [
                 node(
-                    "summary-about",
+                    "apsystems-summary-about",
                     "comment",
                     0,
                     -90,
                     {"name": "Summary", "text": f"Every check reports here through the link channel `{CHANNEL}`."},
                 ),
-                node("summary-in", "link-in", 0, 0, {"name": "results", "channel": CHANNEL}, [["summary-count"]]),
                 node(
-                    "summary-count",
+                    "apsystems-summary-in",
+                    "link-in",
+                    0,
+                    0,
+                    {"name": "results", "channel": CHANNEL},
+                    [["apsystems-summary-count"]],
+                ),
+                node(
+                    "apsystems-summary-count",
                     "function",
                     230,
                     0,
-                    {"name": "count the results", "code": {"$file": "summary/summary-count.py"}},
-                    [["summary-light", "summary-text"]],
+                    {"name": "count the results", "code": {"$file": "apsystems-summary/apsystems-summary-count.py"}},
+                    [["apsystems-summary-light", "apsystems-summary-text"]],
                 ),
                 node(
-                    "summary-light",
+                    "apsystems-summary-light",
                     "ui-light",
                     460,
                     0,
                     {"name": "All tests", "group": "Tests", "label": "All tests", "property": "ok"},
                 ),
-                node("summary-text", "ui-text", 460, 90, {"name": "Results", "group": "Tests", "label": "Results"}),
+                node(
+                    "apsystems-summary-text",
+                    "ui-text",
+                    460,
+                    90,
+                    {"name": "Results", "group": "Tests", "label": "Results"},
+                ),
             ],
         },
     )

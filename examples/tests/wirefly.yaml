@@ -1,9 +1,9 @@
 name: apsystems-tests
 flows:
-- summary
+- apsystems-summary
 - fake-api
 - totals
 - power
 - energy
 - devices
-- errors
+- apsystems-errors

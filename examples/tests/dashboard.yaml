@@ -2,12 +2,12 @@ pages:
 - Tests
 layouts:
   Tests:
-  - id: summary-light
+  - id: apsystems-summary-light
     x: 0
     y: 0
     w: 3
     h: 1
-  - id: summary-text
+  - id: apsystems-summary-text
     x: 3
     y: 0
     w: 9
@@ -67,22 +67,22 @@ layouts:
     y: 3
     w: 3
     h: 1
-  - id: errors-refused-signature-light
+  - id: apsystems-errors-refused-signature-light
     x: 9
     y: 3
     w: 3
     h: 1
-  - id: errors-no-data-light
+  - id: apsystems-errors-no-data-light
     x: 0
     y: 4
     w: 3
     h: 1
-  - id: errors-not-a-date-light
+  - id: apsystems-errors-not-a-date-light
     x: 3
     y: 4
     w: 3
     h: 1
-  - id: errors-calls-per-month-used-up-light
+  - id: apsystems-errors-calls-per-month-used-up-light
     x: 6
     y: 4
     w: 3

@@ -1,7 +1,7 @@
-id: errors
+id: apsystems-errors
 label: Errors
 nodes:
-- id: errors-about
+- id: apsystems-errors-about
   type: comment
   x: 0
   y: -90
@@ -9,7 +9,7 @@ nodes:
     name: Errors
     text: What APsystems refuses is an error a Catch node gets, with the code and its meaning.
   wires: []
-- id: errors-report
+- id: apsystems-errors-report
   type: link-out
   x: 1380
   y: -90
@@ -17,18 +17,18 @@ nodes:
     name: to the summary
     channel: apsystems-tests-results
   wires: []
-- id: errors-refused-signature-check
+- id: apsystems-errors-refused-signature-check
   type: function
   x: 920
   y: 0
   config:
     name: 'check: Refused signature'
     code:
-      $file: errors/errors-refused-signature-check.py
+      $file: apsystems-errors/apsystems-errors-refused-signature-check.py
   wires:
-  - - errors-refused-signature-light
-    - errors-report
-- id: errors-refused-signature-light
+  - - apsystems-errors-refused-signature-light
+    - apsystems-errors-report
+- id: apsystems-errors-refused-signature-light
   type: ui-light
   x: 1150
   y: 0
@@ -38,14 +38,14 @@ nodes:
     label: Errors · Refused signature
     property: ok
   wires: []
-- id: errors-account-refused
+- id: apsystems-errors-account-refused
   type: server-ref
   x: 0
   y: -200
   config:
     server: account-refused
   wires: []
-- id: errors-refused-signature-node
+- id: apsystems-errors-refused-signature-node
   type: apsystems-summary
   x: 460
   y: 0
@@ -54,8 +54,8 @@ nodes:
   wires:
   - []
   uses:
-    account: errors-account-refused
-- id: errors-refused-signature-in
+    account: apsystems-errors-account-refused
+- id: apsystems-errors-refused-signature-in
   type: inject
   x: 0
   y: 0
@@ -64,29 +64,29 @@ nodes:
     once: true
     payload: '"go"'
   wires:
-  - - errors-refused-signature-node
-- id: errors-refused-signature-error
+  - - apsystems-errors-refused-signature-node
+- id: apsystems-errors-refused-signature-error
   type: catch
   x: 690
   y: 60
   config:
     scope: selected nodes
     nodes:
-    - errors-refused-signature-node
+    - apsystems-errors-refused-signature-node
   wires:
-  - - errors-refused-signature-check
-- id: errors-no-data-check
+  - - apsystems-errors-refused-signature-check
+- id: apsystems-errors-no-data-check
   type: function
   x: 920
   y: 140
   config:
     name: 'check: No data'
     code:
-      $file: errors/errors-no-data-check.py
+      $file: apsystems-errors/apsystems-errors-no-data-check.py
   wires:
-  - - errors-no-data-light
-    - errors-report
-- id: errors-no-data-light
+  - - apsystems-errors-no-data-light
+    - apsystems-errors-report
+- id: apsystems-errors-no-data-light
   type: ui-light
   x: 1150
   y: 140
@@ -96,14 +96,14 @@ nodes:
     label: Errors · No data
     property: ok
   wires: []
-- id: errors-account
+- id: apsystems-errors-account
   type: server-ref
   x: 0
   y: -270
   config:
     server: account
   wires: []
-- id: errors-no-data-node
+- id: apsystems-errors-no-data-node
   type: apsystems-energy
   x: 460
   y: 140
@@ -112,18 +112,18 @@ nodes:
   wires:
   - []
   uses:
-    account: errors-account
-- id: errors-no-data-dates
+    account: apsystems-errors-account
+- id: apsystems-errors-no-data-dates
   type: function
   x: 230
   y: 140
   config:
     name: dates
     code:
-      $file: errors/errors-no-data-dates.py
+      $file: apsystems-errors/apsystems-errors-no-data-dates.py
   wires:
-  - - errors-no-data-node
-- id: errors-no-data-in
+  - - apsystems-errors-no-data-node
+- id: apsystems-errors-no-data-in
   type: inject
   x: 0
   y: 140
@@ -132,29 +132,29 @@ nodes:
     once: true
     payload: '"go"'
   wires:
-  - - errors-no-data-dates
-- id: errors-no-data-error
+  - - apsystems-errors-no-data-dates
+- id: apsystems-errors-no-data-error
   type: catch
   x: 690
   y: 200
   config:
     scope: selected nodes
     nodes:
-    - errors-no-data-node
+    - apsystems-errors-no-data-node
   wires:
-  - - errors-no-data-check
-- id: errors-not-a-date-check
+  - - apsystems-errors-no-data-check
+- id: apsystems-errors-not-a-date-check
   type: function
   x: 920
   y: 280
   config:
     name: 'check: Not a date'
     code:
-      $file: errors/errors-not-a-date-check.py
+      $file: apsystems-errors/apsystems-errors-not-a-date-check.py
   wires:
-  - - errors-not-a-date-light
-    - errors-report
-- id: errors-not-a-date-light
+  - - apsystems-errors-not-a-date-light
+    - apsystems-errors-report
+- id: apsystems-errors-not-a-date-light
   type: ui-light
   x: 1150
   y: 280
@@ -164,7 +164,7 @@ nodes:
     label: Errors · Not a date
     property: ok
   wires: []
-- id: errors-not-a-date-node
+- id: apsystems-errors-not-a-date-node
   type: apsystems-power
   x: 460
   y: 280
@@ -173,18 +173,18 @@ nodes:
   wires:
   - []
   uses:
-    account: errors-account
-- id: errors-not-a-date-dates
+    account: apsystems-errors-account
+- id: apsystems-errors-not-a-date-dates
   type: function
   x: 230
   y: 280
   config:
     name: dates
     code:
-      $file: errors/errors-not-a-date-dates.py
+      $file: apsystems-errors/apsystems-errors-not-a-date-dates.py
   wires:
-  - - errors-not-a-date-node
-- id: errors-not-a-date-in
+  - - apsystems-errors-not-a-date-node
+- id: apsystems-errors-not-a-date-in
   type: inject
   x: 0
   y: 280
@@ -193,29 +193,29 @@ nodes:
     once: true
     payload: '"go"'
   wires:
-  - - errors-not-a-date-dates
-- id: errors-not-a-date-error
+  - - apsystems-errors-not-a-date-dates
+- id: apsystems-errors-not-a-date-error
   type: catch
   x: 690
   y: 340
   config:
     scope: selected nodes
     nodes:
-    - errors-not-a-date-node
+    - apsystems-errors-not-a-date-node
   wires:
-  - - errors-not-a-date-check
-- id: errors-calls-per-month-used-up-check
+  - - apsystems-errors-not-a-date-check
+- id: apsystems-errors-calls-per-month-used-up-check
   type: function
   x: 920
   y: 420
   config:
     name: 'check: Calls per month used up'
     code:
-      $file: errors/errors-calls-per-month-used-up-check.py
+      $file: apsystems-errors/apsystems-errors-calls-per-month-used-up-check.py
   wires:
-  - - errors-calls-per-month-used-up-light
-    - errors-report
-- id: errors-calls-per-month-used-up-light
+  - - apsystems-errors-calls-per-month-used-up-light
+    - apsystems-errors-report
+- id: apsystems-errors-calls-per-month-used-up-light
   type: ui-light
   x: 1150
   y: 420
@@ -225,14 +225,14 @@ nodes:
     label: Errors · Calls per month used up
     property: ok
   wires: []
-- id: errors-account-limited
+- id: apsystems-errors-account-limited
   type: server-ref
   x: 0
   y: -340
   config:
     server: account-limited
   wires: []
-- id: errors-calls-per-month-used-up-node
+- id: apsystems-errors-calls-per-month-used-up-node
   type: apsystems-summary
   x: 460
   y: 420
@@ -241,18 +241,18 @@ nodes:
   wires:
   - []
   uses:
-    account: errors-account-limited
-- id: errors-calls-per-month-used-up-dates
+    account: apsystems-errors-account-limited
+- id: apsystems-errors-calls-per-month-used-up-dates
   type: function
   x: 230
   y: 420
   config:
     name: dates
     code:
-      $file: errors/errors-calls-per-month-used-up-dates.py
+      $file: apsystems-errors/apsystems-errors-calls-per-month-used-up-dates.py
   wires:
-  - - errors-calls-per-month-used-up-node
-- id: errors-calls-per-month-used-up-in
+  - - apsystems-errors-calls-per-month-used-up-node
+- id: apsystems-errors-calls-per-month-used-up-in
   type: inject
   x: 0
   y: 420
@@ -261,14 +261,14 @@ nodes:
     once: true
     payload: '"go"'
   wires:
-  - - errors-calls-per-month-used-up-dates
-- id: errors-calls-per-month-used-up-error
+  - - apsystems-errors-calls-per-month-used-up-dates
+- id: apsystems-errors-calls-per-month-used-up-error
   type: catch
   x: 690
   y: 480
   config:
     scope: selected nodes
     nodes:
-    - errors-calls-per-month-used-up-node
+    - apsystems-errors-calls-per-month-used-up-node
   wires:
-  - - errors-calls-per-month-used-up-check
+  - - apsystems-errors-calls-per-month-used-up-check
